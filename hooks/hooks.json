@@ -26,7 +26,7 @@
     ],
     "AfterTool": [
       {
-        "matcher": "write_file|replace",
+        "matcher": "write_file|replace|.*tellup.*",
         "hooks": [
           {
             "type": "command",
