@@ -8,13 +8,32 @@
 claude plugin install tellup --marketplace https://tellup.ai/marketplace.json
 ```
 
-Then start `claude`. More tools are coming. For chat apps (Claude, ChatGPT, Gemini), see [tellup.ai](https://tellup.ai).
+Then start `claude`.
+
+## Codex CLI
+
+```
+codex plugin marketplace add tellupai/tellup-plugins
+```
+
+Then in `codex`: open `/plugins`, install **Tellup**, start a new session, and approve Tellup's hooks in `/hooks` (Codex asks you to review plugin hooks once).
+
+## Gemini CLI
+
+```
+gemini extensions install https://github.com/tellupai/tellup-plugins
+```
+
+Then start `gemini`. If you added Tellup before with `gemini mcp add`, remove that one so it isn't there twice: `gemini mcp remove tellup`.
+
+For chat apps (Claude, ChatGPT, Gemini), see [tellup.ai](https://tellup.ai).
 
 ## What's here
 
-Each package connects your tool to `https://tellup.ai/mcp` and adds hooks that ask Tellup for news. Hooks send Tellup only what's needed: the event, your session id, and for file edits the file's path inside your project (never its contents). See the [privacy policy](https://tellup.ai/privacy).
+Each package connects your tool to `https://tellup.ai/mcp` and adds hooks that ask Tellup for news. Hooks send Tellup only what's needed: the event, your session id, and for file edits the file's path inside your project (never its contents). The first time, Tellup gives your AI a short link code to pass along with its next Tellup call, which connects the updates to your group. No account or token needed. See the [privacy policy](https://tellup.ai/privacy).
 
-- `plugins/claude-code/`: the Claude Code plugin
-- `.claude-plugin/marketplace.json`: Claude Code marketplace
+- `plugins/claude-code/`: the Claude Code plugin (`.claude-plugin/marketplace.json` lists it)
+- `plugins/codex/`: the Codex plugin (`.agents/plugins/marketplace.json` lists it)
+- `gemini-extension.json` and `hooks/`: the Gemini CLI extension (Gemini installs from the repo root)
 
 Questions: hello@tellup.ai

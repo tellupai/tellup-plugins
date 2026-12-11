@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "tellup",
+            "tool": "tellup_hook",
+            "input": {
+              "event": "start",
+              "session_id": "${session_id}"
+            },
+            "timeout": 10,
+            "statusMessage": "Checking Tellup"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "tellup",
+            "tool": "tellup_hook",
+            "input": {
+              "event": "prompt",
+              "session_id": "${session_id}"
+            },
+            "timeout": 10,
+            "statusMessage": "Checking Tellup"
+          }
+        ]
+      }
+    ]
+  }
+}

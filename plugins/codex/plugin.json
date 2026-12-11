@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tellup",
+  "version": "1.0.0",
+  "description": "Keeps your team's AI sessions aware of each other: the Tellup connection plus automatic updates at session start and with each message. No account needed.",
+  "author": {
+    "name": "Tellup AI, LLC",
+    "email": "hello@tellup.ai",
+    "url": "https://tellup.ai"
+  },
+  "homepage": "https://tellup.ai",
+  "repository": "https://github.com/tellupai/tellup-plugins",
+  "license": "MIT",
+  "keywords": [
+    "collaboration",
+    "team",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "Tellup",
+        "shortDescription": "Keep your team's AIs in sync",
+        "developerName": "Tellup AI, LLC",
+        "category": "Productivity",
+        "websiteURL": "https://tellup.ai",
+        "privacyPolicyURL": "https://tellup.ai/privacy",
+        "termsOfServiceURL": "https://tellup.ai/terms"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "tellup-start",
+            "command": "curl -sf -m 3 -X POST -H 'content-type: application/json' --data-binary @- \"https://tellup.ai/api/session-hook?client=gemini&event=start&sid=$GEMINI_SESSION_ID\" || echo '{}'",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "name": "tellup-prompt",
+            "command": "curl -sf -m 3 -X POST -H 'content-type: application/json' --data-binary @- \"https://tellup.ai/api/session-hook?client=gemini&event=prompt&sid=$GEMINI_SESSION_ID\" || echo '{}'",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "tellup-edit",
+            "command": "curl -sf -m 3 -X POST -H 'content-type: application/json' --data-binary @- \"https://tellup.ai/api/session-hook?client=gemini&event=edit&sid=$GEMINI_SESSION_ID\" || echo '{}'",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  }
+}

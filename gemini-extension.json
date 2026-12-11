@@ -1,0 +1,10 @@
+{
+  "name": "tellup",
+  "version": "1.0.0",
+  "description": "Keeps your team's AI sessions aware of each other: the Tellup connection plus automatic updates at session start and with each message. No account needed.",
+  "mcpServers": {
+    "tellup": {
+      "httpUrl": "https://tellup.ai/mcp"
+    }
+  }
+}
