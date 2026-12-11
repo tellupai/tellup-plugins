@@ -26,6 +26,16 @@ gemini extensions install https://github.com/tellupai/tellup-plugins
 
 Then start `gemini`. If you added Tellup before with `gemini mcp add`, remove that one so it isn't there twice: `gemini mcp remove tellup`.
 
+## Cursor
+
+Until Tellup is listed in Cursor's marketplace, install it as a local plugin:
+
+```
+mkdir -p ~/.cursor/plugins/local/tellup && curl -sL https://github.com/tellupai/tellup-plugins/archive/refs/heads/main.tar.gz | tar -xz -C ~/.cursor/plugins/local/tellup --strip-components=3 tellup-plugins-main/plugins/cursor
+```
+
+Then reload Cursor (Command Palette → **Developer: Reload Window**). Cursor has no per-message hook, so updates arrive when a session starts and as the agent works.
+
 For chat apps (Claude, ChatGPT, Gemini), see [tellup.ai](https://tellup.ai).
 
 ## What's here
@@ -35,5 +45,6 @@ Each package connects your tool to `https://tellup.ai/mcp` and adds hooks that a
 - `plugins/claude-code/`: the Claude Code plugin (`.claude-plugin/marketplace.json` lists it)
 - `plugins/codex/`: the Codex plugin (`.agents/plugins/marketplace.json` lists it)
 - `gemini-extension.json` and `hooks/`: the Gemini CLI extension (Gemini installs from the repo root)
+- `plugins/cursor/`: the Cursor plugin (`.cursor-plugin/marketplace.json` lists it)
 
 Questions: hello@tellup.ai

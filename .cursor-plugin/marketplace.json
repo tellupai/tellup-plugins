@@ -1,0 +1,18 @@
+{
+  "name": "tellup",
+  "owner": {
+    "name": "Tellup AI, LLC",
+    "email": "hello@tellup.ai"
+  },
+  "metadata": {
+    "description": "Tellup for Cursor"
+  },
+  "plugins": [
+    {
+      "name": "tellup",
+      "source": "plugins/cursor",
+      "description": "Keeps your team's AI sessions aware of each other, with automatic updates. No account needed.",
+      "category": "productivity"
+    }
+  ]
+}

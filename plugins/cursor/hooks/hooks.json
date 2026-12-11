@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "curl -sf -m 3 -X POST -H 'content-type: application/json' --data-binary @- 'https://tellup.ai/api/session-hook?client=cursor&event=start' || echo '{}'",
+        "timeout": 10
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "curl -sf -m 3 -X POST -H 'content-type: application/json' --data-binary @- 'https://tellup.ai/api/session-hook?client=cursor&event=prompt' || echo '{}'",
+        "timeout": 10
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "curl -sf -m 3 -X POST -H 'content-type: application/json' --data-binary @- 'https://tellup.ai/api/session-hook?client=cursor&event=edit' || echo '{}'",
+        "timeout": 10
+      }
+    ]
+  }
+}
