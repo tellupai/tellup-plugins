@@ -28,10 +28,10 @@ Then start `gemini`. If you added Tellup before with `gemini mcp add`, remove th
 
 ## Cursor
 
-Until Tellup is listed in Cursor's marketplace, install it as a local plugin:
+Until Tellup is listed in Cursor's marketplace, install it as a local plugin (the script just copies `plugins/cursor` into `~/.cursor/plugins/local/tellup`; open the URL to read it):
 
 ```
-mkdir -p ~/.cursor/plugins/local/tellup && curl -sL https://github.com/tellupai/tellup-plugins/archive/refs/heads/main.tar.gz | tar -xz -C ~/.cursor/plugins/local/tellup --strip-components=3 tellup-plugins-main/plugins/cursor
+curl -fsSL https://tellup.ai/install/cursor | sh
 ```
 
 Then reload Cursor (Command Palette → **Developer: Reload Window**). Cursor has no per-message hook, so updates arrive when a session starts and as the agent works.
