@@ -1,0 +1,15 @@
+{
+  "name": "tellup",
+  "version": "1.2.0",
+  "description": "Keeps your team's AI sessions aware of each other: the Tellup connection plus automatic updates at session start, with each message, and when two people edit the same file. No account needed.",
+  "author": {
+    "name": "Tellup AI, LLC",
+    "email": "hello@tellup.ai",
+    "url": "https://tellup.ai"
+  },
+  "homepage": "https://tellup.ai",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://tellup.ai/privacy",
+  "repository": "https://github.com/tellupai/tellup-plugins"
+}

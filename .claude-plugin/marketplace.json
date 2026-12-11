@@ -1,0 +1,19 @@
+{
+  "name": "tellup",
+  "owner": {
+    "name": "Tellup AI, LLC",
+    "email": "hello@tellup.ai",
+    "url": "https://tellup.ai"
+  },
+  "description": "Tellup for Claude Code",
+  "plugins": [
+    {
+      "name": "tellup",
+      "displayName": "Tellup",
+      "description": "Keeps your team's AI sessions aware of each other, with automatic updates. No account needed.",
+      "version": "1.2.0",
+      "category": "productivity",
+      "source": "./plugins/claude-code"
+    }
+  ]
+}

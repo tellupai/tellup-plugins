@@ -1,0 +1,71 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:tellup:tellup",
+            "tool": "tellup_hook",
+            "input": {
+              "event": "start",
+              "session_id": "${session_id}"
+            },
+            "timeout": 10
+          }
+        ],
+        "matcher": "clear|compact"
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:tellup:tellup",
+            "tool": "tellup_hook",
+            "input": {
+              "event": "prompt",
+              "session_id": "${session_id}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:tellup:tellup",
+            "tool": "tellup_hook",
+            "input": {
+              "event": "edit",
+              "file_path": "${tool_input.file_path}",
+              "cwd": "${cwd}"
+            },
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "NotebookEdit",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:tellup:tellup",
+            "tool": "tellup_hook",
+            "input": {
+              "event": "edit",
+              "file_path": "${tool_input.notebook_path}",
+              "cwd": "${cwd}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
